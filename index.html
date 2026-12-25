@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+  * { box-sizing: border-box; }
+  #menu {
+    position: absolute; inset: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: rgba(15,15,17,0.80);
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  #sidebar {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 250px;
+    background: rgb(24,24,27);
+    border-right: 1px solid rgba(255,255,255,0.04);
+  }
+  /* empty slots for tabs / future subtabs (top area) */
+  .slot {
+    position: absolute; top: 10px; height: 40px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.045);
+    border: 1px solid rgba(255,255,255,0.02);
+  }
+  .s1 { left: 269px; width: 118px; }
+  .s2 { left: 403px; width: 128px; }
+  .s3 { left: 547px; width: 112px; }
+  .swide { left: 780px; width: 252px; }
+  #subbar {
+    position: absolute; left: 250px; right: 0; top: 55px; height: 9px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 6px 0 0 6px;
+  }
+  /* empty option panels (titles and content are drawn by the menu) */
+  .panel {
+    position: absolute;
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(10,10,10,0.72);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .phead {
+    position: absolute; left: 0; right: 0; top: 0; height: 39px;
+    background: rgba(25,25,26,0.85);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+</style>
+</head>
+<body>
+<div id="menu">
+  <div id="sidebar"></div>
+  <div class="slot s1"></div>
+  <div class="slot s2"></div>
+  <div class="slot s3"></div>
+  <div class="slot swide"></div>
+  <div id="subbar"></div>
+</div>
+<script>
+// CreateDui("https://<user>.github.io/<repo>/fundo/index?image=fundo", 1056, 702)
+// ?image=fundo         -> 2 full option panels (other tabs)
+// ?image=fundo-jogador -> left full + right top/bottom (Jogador tab)
+var image = new URLSearchParams(location.search).get('image') || 'fundo';
+var menu = document.getElementById('menu');
+function addPanel(x, y, w, h) {
+  var p = document.createElement('div');
+  p.className = 'panel';
+  p.style.left = x + 'px';
+  p.style.top = y + 'px';
+  p.style.width = w + 'px';
+  p.style.height = h + 'px';
+  var hd = document.createElement('div');
+  hd.className = 'phead';
+  p.appendChild(hd);
+  menu.appendChild(p);
+}
+addPanel(269, 70, 374, 562);
+if (image === 'fundo-jogador') {
+  addPanel(658, 70, 374, 337);
+  addPanel(658, 416, 374, 196);
+} else {
+  addPanel(658, 70, 374, 562);
+}
+</script>
+</body>
+</html>
